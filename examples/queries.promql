@@ -1,0 +1,10 @@
+# Examples adapted from the completed report; adjust job labels to match your environment.
+up
+100 * (1 - node_memory_MemAvailable_bytes{job="linux"} / node_memory_MemTotal_bytes{job="linux"})
+100 * (1 - avg by(instance) (rate(node_cpu_seconds_total{job="linux",mode="idle"}[5m])))
+100 * (1 - node_filesystem_avail_bytes{job="linux",mountpoint="/"} / node_filesystem_size_bytes{job="linux",mountpoint="/"})
+(time() - node_boot_time_seconds{job="linux"}) / 3600
+100 * (1 - windows_memory_available_bytes{job="windows"} / windows_memory_physical_total_bytes{job="windows"})
+100 * (1 - windows_logical_disk_free_bytes{job="windows",volume="C:"} / windows_logical_disk_size_bytes{job="windows",volume="C:"})
+8 * rate(ifHCInOctets{job="snmp",ifName!="lo"}[5m])
+ifOperStatus{job="snmp",ifName!="lo"}
