@@ -1,0 +1,19 @@
+# Reconstructed examples; validate with promtool before use.
+groups:
+  - name: lab-availability
+    rules:
+      - alert: CibleInjoignable
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: warning
+      - alert: DisqueBientotPlein
+        expr: 100 * (1 - node_filesystem_avail_bytes{job="linux",mountpoint="/"} / node_filesystem_size_bytes{job="linux",mountpoint="/"}) > 85
+        for: 5m
+        labels:
+          severity: warning
+      - alert: InterfaceHorsService
+        expr: ifOperStatus{job="snmp",ifName!="lo"} == 2
+        for: 1m
+        labels:
+          severity: warning
